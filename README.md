@@ -1,30 +1,47 @@
-# ROZ Daily Gear — Brandstorm (IIT Roorkee) Round 2
+# ROZ® Daily Gear — Brandstorm (IIT Roorkee) Round 2
 
-> *"How might we reimagine skincare so that more men feel it belongs to them, and use it with confidence?"*
+> ***"Your helmet protects your head. What protects your face?"***
 
-**ROZ Daily Gear** is a two-part, mechanically interlocking daily skincare system (**01 RESET Wash** + **02 SHIELD SPF 50**) engineered specifically for **Indian daily two-wheeler commuters (ages 21–32)**—bridging both the **Knowledge Gap** and the **Perception Gap**.
+**ROZ Daily Gear** is a two-part, mechanically interlocking daily skincare system (**01 RESET Wash** + **02 SHIELD SPF 50**) engineered for **Indian daily two-wheeler commuters (ages 21–32)**.
 
 ---
 
-## Live Deliverables
+## Visual Identity, 3D Product Renders & Campaign Suite
 
-| Deliverable | Location / Link |
+| Brand Logo Sheet | Hero 3D Product Render |
+| :---: | :---: |
+| ![ROZ Brand Identity Sheet](./assets/01-logo-sheet.jpg) | ![ROZ Twin-Lock Hero 3D](./assets/02-hero-3d-product.jpg) |
+
+| Exploded 3D CAD & Refill Pouch | Wet-Grip Ergonomics Macro |
+| :---: | :---: |
+| ![Exploded 3D CAD](./assets/03-exploded-3d-cad.jpg) | ![Wet-Grip Ergonomics](./assets/04-wet-grip-macro.jpg) |
+
+| Traffic-Signal OOH Campaign | Helmet-Check Station 3D |
+| :---: | :---: |
+| ![Campaign OOH](./assets/05-campaign-ooh.jpg) | ![Helmet-Check Station](./assets/06-helmet-station-3d.jpg) |
+
+---
+
+## Deliverables
+
+| Deliverable | Link |
 | :--- | :--- |
-| **Figma Prototype & 5-Slide Deck** | [Open in Figma](https://www.figma.com/design/veiyKxjzkITbzDQkEdw7ci) (`Page 1`: 4-Screen QR Companion, `Page 2`: 5-Slide Deck) |
-| **Interactive Mobile Web Prototype** | [`prototype/index.html`](./prototype/index.html) (4-screen QR onboarding flow) |
-| **5-Slide Pitch Presentation (HTML/PDF)** | [`deck/index.html`](./deck/index.html) (16:9 widescreen, keyboard `←`/`→`, print-to-PDF) |
-| **Design System & Tokens** | [`design-system/roz-daily-gear/`](./design-system/roz-daily-gear/MASTER.md) |
-| **Full 7-Phase Blueprint & Red-Team** | [`docs/brandstorm-7-phase-blueprint.md`](./docs/brandstorm-7-phase-blueprint.md) |
+| **Editorial Poster Suite (6 Posters + Slogans)** | [`posters/index.html`](./posters/index.html) |
+| **Visual 5-Slide Poster Deck (HTML/PDF)** | [`deck/index.html`](./deck/index.html) |
+| **Interactive 4-Screen QR Companion Prototype** | [`prototype/index.html`](./prototype/index.html) |
+| **Figma File (4 Screens + 5 Slides)** | [Open in Figma](https://www.figma.com/design/veiyKxjzkITbzDQkEdw7ci) |
+| **Canva 5-Slide Presentation** | [Open in Canva](https://canva.link/jpr86tyhondf26a) |
+| **Full 7-Phase Blueprint & Red-Team Critique** | [`docs/brandstorm-7-phase-blueprint.md`](./docs/brandstorm-7-phase-blueprint.md) |
+| **Design System Tokens** | [`design-system/roz-daily-gear/`](./design-system/roz-daily-gear/MASTER.md) |
 
 ---
 
-## Brand & Design System Summary
+## Catchy Slogan System
+- **Hero OOH:** *"YOUR HELMET PROTECTS YOUR HEAD. WHAT PROTECTS YOUR FACE?"*
+- **Product Tagline:** *"RIDE DIRTY. LAND CLEAN."*
+- **Dosage / Refill:** *"ONE DOSE. ZERO WASTE."*
+- **Ergonomics:** *"ONE THUMB. TEN SECONDS."*
+- **Trial Station:** *"TRY IT BEFORE YOU RIDE."*
+- **Brand Promise:** *"ROZ = EVERY DAY."*
 
-- **Color Palette (Non-Clinical, Non-Tactical):**
-  - Warm Limestone `#EDEAE4` (Primary Surface)
-  - Asphalt Slate `#2B3036` (Primary Ink & RESET)
-  - Terracotta Clay `#C85A32` (Brand Accent & SHIELD)
-  - Eucalyptus Sage `#5B7A69` (Barrier & Refill Sustainability)
-  - Amber Dust `#D99B26` (Dosage & UV Alert)
-- **Typography:** `Space Grotesk` (Display), `Plus Jakarta Sans` (Body/UI), `IBM Plex Mono` (Dosage & Specs)
-- **Unit Economics:** Starter Kit **₹499** (100 mL RESET + 50 mL SHIELD, 45-day supply, **₹11.08/day**, 62% Gross Margin) · 300 mL Mono-PE Refill Pouch **₹349** (**₹7.75/day**, 78% less plastic).
+*Visual concept renders and logo sheet generated with Nano Banana (`image-generator`) and logged for Brandstorm AI disclosure.*

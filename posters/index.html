@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ROZ Daily Gear — Campaign Posters &amp; Logo Showcase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --stone: #EDEAE4;
+      --paper: #F7F5F0;
+      --slate: #2B3036;
+      --terra: #C85A32;
+      --sage: #5B7A69;
+      --amber: #D99B26;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: #14171A;
+      color: var(--stone);
+      padding: 40px 24px 80px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 48px;
+    }
+    header {
+      width: 100%;
+      max-width: 1200px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 1px solid rgba(237,234,228,0.18);
+      padding-bottom: 20px;
+    }
+    header h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(28px, 4vw, 44px);
+      letter-spacing: -0.03em;
+    }
+    header p {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      color: var(--amber);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .grid {
+      width: 100%;
+      max-width: 1200px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(520px, 1fr));
+      gap: 36px;
+    }
+    .poster {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--slate);
+      box-shadow: 0 32px 80px rgba(0,0,0,0.55);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .poster.wide {
+      grid-column: 1 / -1;
+      aspect-ratio: 16 / 9;
+    }
+    .poster img.bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+    .scrim-dark {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(100deg, rgba(25,29,34,0.88) 0%, rgba(25,29,34,0.48) 48%, rgba(25,29,34,0.08) 100%);
+      z-index: 1;
+    }
+    .scrim-bottom {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(25,29,34,0.62) 0%, rgba(25,29,34,0.08) 45%, rgba(25,29,34,0.85) 100%);
+      z-index: 1;
+    }
+    .scrim-light {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(237,234,228,0.05) 0%, rgba(237,234,228,0.02) 55%, rgba(43,48,54,0.88) 100%);
+      z-index: 1;
+    }
+    .content {
+      position: relative;
+      z-index: 2;
+      padding: 40px 44px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .kicker {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--terra); display: inline-block; }
+    .dot.sage { background: var(--sage); }
+    .dot.amber { background: var(--amber); }
+    .slogan {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 0.94;
+      text-transform: uppercase;
+    }
+    .slogan.xl { font-size: clamp(44px, 5.6vw, 76px); max-width: 680px; }
+    .slogan.lg { font-size: clamp(36px, 4.2vw, 56px); }
+    .accent { color: var(--terra); }
+    .accent-amber { color: var(--amber); }
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      border-top: 1px solid rgba(237,234,228,0.28);
+      padding-top: 18px;
+    }
+    .subcopy { font-size: 15px; line-height: 1.45; max-width: 420px; color: rgba(237,234,228,0.9); }
+    .price-badge {
+      background: var(--terra);
+      color: #fff;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 12px 18px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+    .price-badge.slate { background: var(--slate); }
+    .price-badge.sage { background: var(--sage); }
+    .poster-light {
+      background: var(--stone);
+      color: var(--slate);
+    }
+    .logo-frame {
+      width: 100%;
+      flex: 1;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(43,48,54,0.12);
+      margin: 20px 0;
+    }
+    .logo-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    @media print {
+      body { background: #fff; padding: 0; }
+      header { display: none; }
+      .grid { display: block; }
+      .poster { page-break-after: always; border-radius: 0; margin-bottom: 0; box-shadow: none; }
+    }
+    @media (max-width: 600px) {
+      .grid { grid-template-columns: 1fr; }
+      .content { padding: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <p>BRANDSTORM IIT ROORKEE · CAMPAIGN SUITE</p>
+      <h1>ROZ® Visual Posters &amp; 3D Identity</h1>
+    </div>
+    <button onclick="window.print()" style="background:var(--terra);color:#fff;border:none;padding:12px 20px;border-radius:10px;font-family:'IBM Plex Mono',monospace;font-size:12px;cursor:pointer;">EXPORT POSTERS / PDF</button>
+  </header>
+
+  <main class="grid">
+    <!-- POSTER 1: TRAFFIC OOH HERO (16:9) -->
+    <article class="poster wide">
+      <img class="bg" src="../assets/05-campaign-ooh.jpg" alt="Indian two-wheeler commuter lifting helmet visor at golden hour" style="object-position: 70% center;" />
+      <div class="scrim-dark"></div>
+      <div class="content">
+        <span class="kicker"><span class="dot"></span>ROZ DAILY GEAR · OOH TRAFFIC BILLBOARD</span>
+        <div class="slogan xl">
+          YOUR HELMET<br/>PROTECTS<br/>YOUR HEAD.<br/><span class="accent">WHAT PROTECTS<br/>YOUR FACE?</span>
+        </div>
+        <div class="meta-row">
+          <p class="subcopy">Exhaust soot + helmet sweat + harsh UV = <strong>20 seconds to fix.</strong> Zero white cast. Zero grease. Built for the daily ride.</p>
+          <span class="price-badge">₹11 / DAY · 2 HABITS</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- POSTER 2: 3D PRODUCT HERO (16:9) -->
+    <article class="poster wide">
+      <img class="bg" src="../assets/02-hero-3d-product.jpg" alt="ROZ Twin-Lock 3D matte product bottles beside helmet visor" />
+      <div class="scrim-bottom"></div>
+      <div class="content">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="kicker"><span class="dot sage"></span>01 RESET + 02 SHIELD · TWIN-LOCK KIT</span>
+          <span class="kicker">100% PCR HDPE · 45 DAYS</span>
+        </div>
+        <div class="meta-row" style="border-top:none;padding-top:0;">
+          <div>
+            <div class="slogan lg">RIDE DIRTY.<br/><span class="accent-amber">LAND CLEAN.</span></div>
+            <p class="subcopy" style="margin-top:10px;">Two interlocking matte bottles. One hangs in your shower. One rides by your keys.</p>
+          </div>
+          <span class="price-badge sage">STARTER ₹499 · REFILL ₹349</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- POSTER 3: EXPLODED 3D SUSTAINABILITY -->
+    <article class="poster poster-light">
+      <div class="content" style="padding:36px;">
+        <span class="kicker" style="color:var(--slate);"><span class="dot sage"></span>MONO-MATERIAL DFM · -78% PLASTIC</span>
+        <div class="logo-frame">
+          <img src="../assets/03-exploded-3d-cad.jpg" alt="Exploded 3D CAD view of ROZ bottle, 2 mL Measure-Well collar, flip cap, and refill pouch" />
+        </div>
+        <div>
+          <div class="slogan lg" style="color:var(--slate);font-size:40px;">ONE DOSE.<br/><span class="accent">ZERO WASTE.</span></div>
+          <p style="font-size:14px;line-height:1.45;color:#5C636B;margin-top:10px;">Single-piece drop-in 2 mL Measure-Well collar. Zero metal springs. Braille dots on cap. 300 mL Mono-PE refill pouch.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- POSTER 4: WET-GRIP ERGONOMICS -->
+    <article class="poster">
+      <img class="bg" src="../assets/04-wet-grip-macro.jpg" alt="One-handed wet-grip ergonomics holding ROZ bottle in shower" />
+      <div class="scrim-light"></div>
+      <div class="content" style="padding:36px;">
+        <span class="kicker" style="color:var(--slate);background:rgba(237,234,228,0.88);padding:8px 14px;border-radius:999px;width:fit-content;"><span class="dot"></span>ERGONOMICS · WET-HAND PROOF</span>
+        <div>
+          <div class="slogan lg" style="font-size:40px;">ONE THUMB.<br/><span class="accent-amber">TEN SECONDS.</span></div>
+          <p class="subcopy" style="margin-top:10px;">2 mm horizontal grip ribs + 4 mm recessed flip-cap. Built for soapy showers and rushed mornings.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- POSTER 5: HELMET-CHECK STATION 3D -->
+    <article class="poster">
+      <img class="bg" src="../assets/06-helmet-station-3d.jpg" alt="Helmet-Check Station wall-mounted tester kiosk at Indian college campus parking" />
+      <div class="scrim-bottom"></div>
+      <div class="content" style="padding:36px;">
+        <span class="kicker"><span class="dot amber"></span>TOUCHPOINT 01 · CAMPUS &amp; SERVICE HUBS</span>
+        <div>
+          <div class="slogan lg" style="font-size:40px;">TRY IT<br/><span class="accent">BEFORE YOU RIDE.</span></div>
+          <p class="subcopy" style="margin-top:10px;">No awkward cosmetics aisle. Tap 2 fingers. Count to 15. Feel zero grease under your helmet.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- POSTER 6: BRAND IDENTITY & LOGO SHEET -->
+    <article class="poster poster-light">
+      <div class="content" style="padding:36px;">
+        <span class="kicker" style="color:var(--slate);"><span class="dot"></span>IDENTITY SYSTEM · NON-CLINICAL · NON-TACTICAL</span>
+        <div class="logo-frame">
+          <img src="../assets/01-logo-sheet.jpg" alt="ROZ brand identity logo sheet with wordmark, monogram, inverted lockup, and embossed seal" />
+        </div>
+        <div>
+          <div class="slogan lg" style="color:var(--slate);font-size:40px;">ROZ = <span class="accent">EVERY DAY.</span></div>
+          <p style="font-size:14px;line-height:1.45;color:#5C636B;margin-top:10px;">The stadium "O" mirrors the D-profile bottle. The terracotta tick marks the exact 2 mL dose.</p>
+        </div>
+      </div>
+    </article>
+  </main>
+</body>
+</html>

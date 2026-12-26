@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ROZ Daily Gear — Brandstorm IIT Roorkee (5-Slide Deck)</title>
+  <title>ROZ Daily Gear — Visual Poster Pitch Deck (5 Slides)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <style>
     :root {
-      --bg: #EDEAE4;
-      --card: #F7F5F0;
+      --stone: #EDEAE4;
+      --paper: #F7F5F0;
       --slate: #2B3036;
       --muted: #5C636B;
-      --terracotta: #C85A32;
+      --terra: #C85A32;
       --sage: #5B7A69;
       --amber: #D99B26;
       --border: #D8D3C8;
@@ -22,90 +22,173 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background: #1B1E22;
+      background: #14171A;
       color: var(--slate);
       display: flex;
       flex-direction: column;
       align-items: center;
       padding: 24px;
-      gap: 24px;
+      gap: 20px;
     }
     .slide {
       width: 100%;
-      max-width: 1200px;
+      max-width: 1280px;
       aspect-ratio: 16 / 9;
-      background: var(--bg);
+      background: var(--stone);
       border-radius: 16px;
-      padding: 44px 56px;
+      overflow: hidden;
       display: none;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: 0 24px 64px rgba(0,0,0,0.4);
+      position: relative;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.55);
     }
     .slide.active { display: flex; }
+    .bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+    .scrim-left {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(95deg, rgba(25,29,34,0.92) 0%, rgba(25,29,34,0.68) 48%, rgba(25,29,34,0.12) 100%);
+      z-index: 1;
+    }
+    .overlay {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      padding: 46px 56px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
     .hdr {
       display: flex;
       justify-content: space-between;
       font-family: 'IBM Plex Mono', monospace;
-      font-size: 13px;
-      letter-spacing: 0.05em;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
     }
-    .hdr .left { color: var(--terracotta); }
-    .hdr .right { color: var(--muted); }
-    h1 {
+    .big-title {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(28px, 3.6vw, 48px);
-      line-height: 1.1;
-      letter-spacing: -0.025em;
-      max-width: 920px;
+      font-weight: 700;
+      font-size: clamp(34px, 4.4vw, 60px);
+      line-height: 0.96;
+      letter-spacing: -0.035em;
     }
-    .sub {
-      font-size: clamp(14px, 1.4vw, 19px);
-      line-height: 1.45;
-      color: var(--muted);
-      max-width: 860px;
-      margin-top: 10px;
+    .pill-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+    .stat-pill {
+      background: rgba(247,245,240,0.94);
+      color: var(--slate);
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 13px;
+      line-height: 1.3;
+      max-width: 240px;
+      border-left: 4px solid var(--terra);
     }
-    .grid-3 {
+    .stat-pill strong { font-family: 'Space Grotesk', sans-serif; font-size: 20px; display: block; color: var(--terra); }
+    .stat-pill.sage { border-left-color: var(--sage); }
+    .stat-pill.sage strong { color: var(--sage); }
+
+    /* Split layout for visual-first slides */
+    .split {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-      margin-top: 24px;
-      flex: 1;
+      grid-template-columns: 1.15fr 0.85fr;
+      width: 100%;
+      height: 100%;
     }
-    .card {
-      background: var(--card);
-      border: 1.5px solid var(--border);
-      border-radius: 18px;
-      padding: 24px;
+    .visual-pane {
+      position: relative;
+      overflow: hidden;
+      background: #E4DFD6;
+    }
+    .visual-pane img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .info-pane {
+      padding: 42px 46px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      justify-content: space-between;
+      background: var(--stone);
     }
-    .tag {
+    .bullet-list { display: flex; flex-direction: column; gap: 16px; margin-top: 18px; }
+    .bullet {
+      border-left: 3px solid var(--terra);
+      padding-left: 14px;
+    }
+    .bullet.sage { border-left-color: var(--sage); }
+    .bullet.slate { border-left-color: var(--slate); }
+    .bullet h3 {
       font-family: 'IBM Plex Mono', monospace;
-      font-size: 12px;
-      font-weight: 500;
-      letter-spacing: 0.04em;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--terra);
+      margin-bottom: 4px;
     }
-    .tag.terra { color: var(--terracotta); }
-    .tag.sage { color: var(--sage); }
-    .tag.slate { color: var(--slate); }
-    .card p { font-size: 15px; line-height: 1.5; color: var(--slate); }
-    .swatches { display: flex; gap: 10px; margin-top: auto; }
+    .bullet.sage h3 { color: var(--sage); }
+    .bullet.slate h3 { color: var(--slate); }
+    .bullet p { font-size: 15px; line-height: 1.4; color: var(--slate); }
+    .swatches { display: flex; gap: 10px; margin-top: 14px; }
     .swatch {
-      width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--border);
+      flex: 1;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid rgba(43,48,54,0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
     }
+    .trio-visual {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 18px;
+      flex: 1;
+      margin-top: 22px;
+      min-height: 0;
+    }
+    .trio-card {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--slate);
+    }
+    .trio-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .trio-cap {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      padding: 16px 18px;
+      background: linear-gradient(180deg, transparent, rgba(25,29,34,0.92));
+      color: #EDEAE4;
+    }
+    .trio-cap span {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      color: var(--amber);
+      letter-spacing: 0.08em;
+    }
+    .trio-cap p { font-size: 13px; margin-top: 4px; line-height: 1.3; }
     .controls {
       display: flex;
       align-items: center;
-      gap: 16px;
-      color: #EDEAE4;
+      gap: 14px;
       font-family: 'IBM Plex Mono', monospace;
-      font-size: 13px;
+      font-size: 12px;
+      color: var(--stone);
     }
     .controls button {
-      background: var(--card);
+      background: var(--paper);
       color: var(--slate);
       border: none;
       padding: 10px 18px;
@@ -114,132 +197,206 @@
       font-weight: 600;
       cursor: pointer;
     }
+    .controls a {
+      background: var(--terra);
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+    }
     @media print {
       body { background: #fff; padding: 0; gap: 0; }
-      .slide { display: flex !important; box-shadow: none; border-radius: 0; page-break-after: always; }
+      .slide { display: flex !important; border-radius: 0; box-shadow: none; page-break-after: always; }
       .controls { display: none; }
     }
   </style>
 </head>
 <body>
-  <!-- SLIDE 1 -->
+  <!-- SLIDE 1: FULL-BLEED EDITORIAL OOH HERO -->
   <section class="slide active">
-    <div class="hdr"><span class="left">ROZ DAILY GEAR · SLIDE 01 / 05</span><span class="right">INSIGHTFUL · RESEARCH</span></div>
-    <div>
-      <h1>Helmet sweat, dust &amp; sun — zero clarity.</h1>
-      <p class="sub">Indian daily two-wheeler commuters (ages 21–32) ride 45–120 min/day in PM2.5 exhaust and UV 8–11, yet reject both 5-step vanity routines and harsh charcoal scrubs.</p>
-    </div>
-    <div class="grid-3">
-      <div class="card">
-        <span class="tag terra">KNOWLEDGE GAP</span>
-        <p><strong>5/7 riders</strong> use harsh body bar soap on their face—stripping barrier lipids and triggering rebound oil and helmet-strap acne.</p>
+    <img class="bg-img" src="../assets/05-campaign-ooh.jpg" alt="Indian commuter lifting helmet visor" style="object-position: 70% center;" />
+    <div class="scrim-left"></div>
+    <div class="overlay" style="color:var(--stone);">
+      <div class="hdr">
+        <span style="color:var(--amber);">ROZ® DAILY GEAR · SLIDE 01 / 05</span>
+        <span>BRANDSTORM IIT ROORKEE · ROUND 2</span>
       </div>
-      <div class="card">
-        <span class="tag slate">PERCEPTION GAP</span>
-        <p><strong>6/7 quit</strong> their last cream within 10 days due to sticky sweat under helmets. They want <em>protective gear</em>, not cosmetics.</p>
+      <div style="max-width:680px;">
+        <div class="big-title">
+          YOUR HELMET<br/>PROTECTS<br/>YOUR HEAD.<br/>
+          <span style="color:var(--terra);">WHAT PROTECTS<br/>YOUR FACE?</span>
+        </div>
+        <p style="font-size:17px;line-height:1.45;margin-top:16px;color:rgba(237,234,228,0.9);max-width:560px;">
+          Indian two-wheeler commuters (ages 21–32) ride 45–120 min/day in PM2.5 dust, sweat &amp; UV 8–11—caught between confusing vanity routines and harsh charcoal scrubs.
+        </p>
+        <div class="pill-row">
+          <div class="stat-pill"><strong>5 / 7</strong>Use harsh body bar soap on their face</div>
+          <div class="stat-pill sage"><strong>6 / 7</strong>Quit last cream within 10 days (helmet sweat)</div>
+        </div>
       </div>
-      <div class="card">
-        <span class="tag sage">PERSONA · ROHAN (24)</span>
-        <p>70-min daily Pune/Bengaluru ride. Zero PG counter space. Drops off at Morning rush, Mid-day grime, and Night decision fatigue.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- SLIDE 2 -->
-  <section class="slide">
-    <div class="hdr"><span class="left">ROZ DAILY GEAR · SLIDE 02 / 05</span><span class="right">INTUITIVE · RESPONSIBLE</span></div>
-    <div>
-      <h1>ROZ Twin-Lock: Two 20-second habits.</h1>
-      <p class="sub">Mechanically interlocking mono-material bottles replace 4 confusing steps with one grab-and-go daily system.</p>
-    </div>
-    <div class="grid-3">
-      <div class="card">
-        <span class="tag sage">01 RESET · 100 mL (SHOWER HOOK)</span>
-        <p>pH 5.5 Niacinamide + Zinc PCA gel-to-foam. Clears exhaust soot &amp; helmet sweat without stripping lipids.</p>
-      </div>
-      <div class="card">
-        <span class="tag terra">02 SHIELD · 50 mL (BY BIKE KEYS)</span>
-        <p>Zero-cast matte SPF 50 PA++++ + Ectoin fluid. Absorbs in 15s, sweat-resistant under a helmet.</p>
-      </div>
-      <div class="card">
-        <span class="tag slate">ERGONOMICS &amp; LIFECYCLE</span>
-        <p>2 mm wet-grip ribs, 4 mm one-hand flip-cap, <strong>2 mL Measure-Well collar</strong>, 100% PCR HDPE + 300 mL PE refill pouch (<strong>-78% plastic</strong>).</p>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:rgba(237,234,228,0.72);">
+        PERSONA: ROHAN, 24 · PUNE / BENGALURU · 70-MIN DAILY RIDE · ZERO PG COUNTER SPACE
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 3 -->
+  <!-- SLIDE 2: 3D PRODUCT HERO + ERGONOMICS -->
   <section class="slide">
-    <div class="hdr"><span class="left">ROZ DAILY GEAR · SLIDE 03 / 05</span><span class="right">DISTINCTIVE · INCLUSIVE</span></div>
-    <div>
-      <h1>3-second comprehension. Zero jargon.</h1>
-      <p class="sub">Warm architectural colors and tactile cues break both sterile pharma-lab and black/neon-green tactical clichés.</p>
-    </div>
-    <div class="grid-3">
-      <div class="card">
-        <span class="tag terra">FRONT-OF-PACK (3s SCAN)</span>
-        <p><strong>1-Dot / 2-Dot Braille</strong> cue + Bold Action Word (<em>WASH / PROTECT</em>) + Plain Benefit + <em>1 DOSE = 2 mL</em>.</p>
+    <div class="split">
+      <div class="visual-pane">
+        <img src="../assets/02-hero-3d-product.jpg" alt="ROZ Twin-Lock 3D Hero Bottles" />
       </div>
-      <div class="card">
-        <span class="tag slate">BACK-OF-PACK (PLAIN ENGLISH)</span>
-        <p>3-icon visual steps + "Why It's Here" callouts: <em>Niacinamide calms strap redness; Zinc stops mid-day grease.</em></p>
-      </div>
-      <div class="card">
-        <span class="tag sage">VISUAL SYSTEM</span>
-        <p>Space Grotesk + Plus Jakarta Sans + IBM Plex Mono. Uncoated recycled sleeves &amp; matte Ra 3.2 finish.</p>
-        <div class="swatches">
-          <div class="swatch" style="background:#EDEAE4" title="#EDEAE4"></div>
-          <div class="swatch" style="background:#2B3036" title="#2B3036"></div>
-          <div class="swatch" style="background:#C85A32" title="#C85A32"></div>
-          <div class="swatch" style="background:#5B7A69" title="#5B7A69"></div>
+      <div class="info-pane">
+        <div class="hdr" style="color:var(--muted);">
+          <span style="color:var(--terra);">SLIDE 02 / 05</span>
+          <span>PRODUCT · 3D</span>
+        </div>
+        <div>
+          <div class="big-title" style="font-size:42px;">RIDE DIRTY.<br/><span style="color:var(--terra);">LAND CLEAN.</span></div>
+          <div class="bullet-list">
+            <div class="bullet sage">
+              <h3>01 RESET · 100 mL (SHOWER HOOK)</h3>
+              <p>pH 5.5 Niacinamide + Zinc PCA gel-to-foam clears exhaust soot &amp; helmet sweat without stripping lipids.</p>
+            </div>
+            <div class="bullet">
+              <h3>02 SHIELD · 50 mL (BY BIKE KEYS)</h3>
+              <p>Zero-cast matte SPF 50 PA++++ + Ectoin fluid. Absorbs in 15s, sweat-resistant under a helmet.</p>
+            </div>
+            <div class="bullet slate">
+              <h3>BUILT-IN ERGONOMICS</h3>
+              <p>2 mm horizontal wet-grip ribs · 4 mm one-hand flip-cap · <strong>2 mL Measure-Well collar</strong> · Braille 1/2-dot caps.</p>
+            </div>
+          </div>
+        </div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--slate);background:var(--paper);padding:12px 16px;border-radius:10px;border:1px solid var(--border);">
+          DOCKED: 138 × 54 × 58 mm · REPLACES 4 CONFUSING STEPS
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 4 -->
+  <!-- SLIDE 3: LOGO SHEET + BRAND SYSTEM -->
   <section class="slide">
-    <div class="hdr"><span class="left">ROZ DAILY GEAR · SLIDE 04 / 05</span><span class="right">UX/UI · TOUCHPOINTS</span></div>
-    <div>
-      <h1>Zero-awkwardness discovery to 1-tap refill.</h1>
-      <p class="sub">Three real-world commuter touchpoints paired with a 4-screen QR-triggered ROZ Companion web app (no download).</p>
-    </div>
-    <div class="grid-3">
-      <div class="card">
-        <span class="tag terra">TP 1 · HELMET-CHECK STATION</span>
-        <p>1-pump SPF tester at campus parking &amp; 2-wheeler service lounges: <em>"Tap 2 fingers. Count to 15. Zero grease?"</em></p>
+    <div class="split">
+      <div class="visual-pane" style="background:var(--stone);">
+        <img src="../assets/01-logo-sheet.jpg" alt="ROZ Logo System Sheet" style="object-fit:contain;padding:12px;" />
       </div>
-      <div class="card">
-        <span class="tag slate">TP 2 &amp; 3 · UNBOXING + TRAFFIC OOH</span>
-        <p>Plastic-free 3-step lid mailer + key-hook tag. Signal OOH: <em>"Your helmet protects your head. What protects your face?"</em></p>
-      </div>
-      <div class="card">
-        <span class="tag sage">QR COMPANION (4 SCREENS)</span>
-        <p>10-sec Ride Check → 2-Habit Routine Card → Measure-Well Dosage Guide → 45-Day Refill Loop (₹349 UPI).</p>
+      <div class="info-pane">
+        <div class="hdr" style="color:var(--muted);">
+          <span style="color:var(--terra);">SLIDE 03 / 05</span>
+          <span>IDENTITY · LABEL</span>
+        </div>
+        <div>
+          <div class="big-title" style="font-size:42px;">ROZ® =<br/><span style="color:var(--terra);">EVERY DAY.</span></div>
+          <p style="font-size:15px;line-height:1.45;color:var(--muted);margin-top:10px;">
+            Non-clinical. Non-tactical. The stadium <strong>O</strong> mirrors the bottle's D-profile; the terracotta tick marks the exact 2 mL dose.
+          </p>
+          <div class="bullet-list">
+            <div class="bullet">
+              <h3>3-SECOND FRONT-OF-PACK</h3>
+              <p><strong>1/2-Dot Tactile</strong> → <em>WASH / PROTECT</em> → Plain Benefit → <em>1 DOSE = 2 mL</em>.</p>
+            </div>
+            <div class="bullet sage">
+              <h3>ZERO-JARGON COPY</h3>
+              <p><em>"Calms strap redness &amp; stops mid-day grease"</em> — never pharma latin.</p>
+            </div>
+          </div>
+          <div class="swatches">
+            <div class="swatch" style="background:#EDEAE4;color:#2B3036;">#EDEAE4</div>
+            <div class="swatch" style="background:#2B3036;color:#EDEAE4;">#2B3036</div>
+            <div class="swatch" style="background:#C85A32;color:#fff;">#C85A32</div>
+            <div class="swatch" style="background:#5B7A69;color:#fff;">#5B7A69</div>
+          </div>
+        </div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted);">
+          SPACE GROTESK · PLUS JAKARTA SANS · IBM PLEX MONO
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 5 -->
+  <!-- SLIDE 4: TOUCHPOINTS & 3D VISUAL TRIO -->
   <section class="slide">
-    <div class="hdr"><span class="left">ROZ DAILY GEAR · SLIDE 05 / 05</span><span class="right">FEASIBLE · DISCLOSURE</span></div>
-    <div>
-      <h1>₹11.08/day unit economics &amp; GTM.</h1>
-      <p class="sub">Standard 24/410 PCR HDPE + drop-in PP Measure-Well insert avoids custom mold capex while delivering 62% gross margin.</p>
+    <div class="overlay">
+      <div class="hdr" style="color:var(--muted);">
+        <span style="color:var(--terra);">ROZ® DAILY GEAR · SLIDE 04 / 05</span>
+        <span>3D TOUCHPOINTS &amp; UX</span>
+      </div>
+      <div>
+        <div class="big-title" style="font-size:44px;">ONE ECOSYSTEM. <span style="color:var(--terra);">ZERO AWKWARDNESS.</span></div>
+      </div>
+      <div class="trio-visual">
+        <div class="trio-card">
+          <img src="../assets/06-helmet-station-3d.jpg" alt="Helmet-Check Station 3D" />
+          <div class="trio-cap">
+            <span>TP 01 · HELMET-CHECK STATION</span>
+            <p>1-pump SPF tester at campus parking &amp; 2-wheeler service hubs.</p>
+          </div>
+        </div>
+        <div class="trio-card">
+          <img src="../assets/04-wet-grip-macro.jpg" alt="Wet-Grip Ergonomics Macro" />
+          <div class="trio-cap">
+            <span>TP 02 · WET-HAND ERGONOMICS</span>
+            <p>2 mm grip ribs + 1-thumb flip-cap designed for soapy showers.</p>
+          </div>
+        </div>
+        <div class="trio-card">
+          <img src="../assets/03-exploded-3d-cad.jpg" alt="Exploded 3D CAD & Refill Pouch" />
+          <div class="trio-cap">
+            <span>TP 03 · -78% PLASTIC REFILL</span>
+            <p>Mono-material PCR HDPE + 300 mL PE pouch (₹349 UPI QR refill).</p>
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="grid-3">
-      <div class="card">
-        <span class="tag terra">UNIT ECONOMICS (₹499 MRP)</span>
-        <canvas id="econChart" height="160"></canvas>
-        <p style="font-size:13px;color:var(--muted);">Starter: ₹499 (₹190 COGS = 62% GM) · Refill: ₹349 (₹7.75/day)</p>
+  </section>
+
+  <!-- SLIDE 5: FEASIBILITY, UNIT ECONOMICS & DISCLOSURE -->
+  <section class="slide">
+    <div class="split" style="grid-template-columns: 1fr 1fr;">
+      <div class="info-pane" style="background:var(--paper);border-right:1px solid var(--border);">
+        <div class="hdr" style="color:var(--muted);">
+          <span style="color:var(--terra);">SLIDE 05 / 05</span>
+          <span>INR UNIT ECONOMICS</span>
+        </div>
+        <div>
+          <div class="big-title" style="font-size:40px;">₹11.08 / DAY.<br/><span style="color:var(--sage);">62% MARGIN.</span></div>
+          <p style="font-size:14px;color:var(--muted);margin-top:8px;">Starter Kit: <strong>₹499</strong> (45 days) · Refill Pouch: <strong>₹349</strong> (₹7.75/day)</p>
+          <div style="margin-top:24px;height:260px;">
+            <canvas id="econChart"></canvas>
+          </div>
+        </div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted);">
+          STANDARD 24/410 PCR HDPE + DROP-IN PP MEASURE-WELL INSERT
+        </div>
       </div>
-      <div class="card">
-        <span class="tag sage">GO-TO-MARKET (INDIA)</span>
-        <p><strong>Phase 1:</strong> Blinkit / Zepto metro commuter pin-codes + D2C.<br/><br/><strong>Phase 2:</strong> Two-wheeler service hubs &amp; college campuses.</p>
-      </div>
-      <div class="card">
-        <span class="tag slate">TEAM &amp; DISCLOSURE LOG</span>
-        <p>Roles: Industrial · Brand Strategy · UX/UI · Unit Economics.<br/><br/><strong>Tools/Assets:</strong> Figma, Canva, Google Fonts (Space Grotesk, Plus Jakarta Sans, IBM Plex Mono), Chart.js, UI/UX Pro Max.</p>
+      <div class="info-pane">
+        <div class="hdr" style="color:var(--muted);">
+          <span>GTM &amp; DISCLOSURE</span>
+          <span style="color:var(--sage);">FEASIBLE · RESPONSIBLE</span>
+        </div>
+        <div class="bullet-list" style="margin-top:0;">
+          <div class="bullet">
+            <h3>PHASE 1 · QUICK-COMMERCE + D2C</h3>
+            <p>Blinkit &amp; Zepto in metro commuter pin-codes + QR-triggered WhatsApp refill loop.</p>
+          </div>
+          <div class="bullet sage">
+            <h3>PHASE 2 · COMMUNITY HUBS</h3>
+            <p>Two-wheeler service lounges (Ather/TVS/RE) + college campus parking pop-ups.</p>
+          </div>
+          <div class="bullet slate">
+            <h3>TEAM ROLES</h3>
+            <p>Lead Industrial/Packaging · Brand Strategist · Senior UX/UI · Sustainability &amp; Unit Economics.</p>
+          </div>
+          <div class="bullet">
+            <h3>TOOLS &amp; AI DISCLOSURE LOG</h3>
+            <p style="font-size:13px;color:var(--muted);">Visual concept renders &amp; logo sheet generated via <strong>Nano Banana (image-generator)</strong>; UI/deck built with <strong>Figma, Canva, Chart.js, Google Fonts</strong> (Space Grotesk, Plus Jakarta Sans, IBM Plex Mono).</p>
+          </div>
+        </div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--terra);">
+          GITHUB: PRIYAMMISHRA853/3D-BRAINSTROM
+        </div>
       </div>
     </div>
   </section>
@@ -248,6 +405,7 @@
     <button onclick="move(-1)">← Prev</button>
     <span id="counter">1 / 5</span>
     <button onclick="move(1)">Next →</button>
+    <a href="../posters/index.html">Open Full Poster Suite →</a>
     <button onclick="window.print()">Print / Save PDF</button>
   </div>
 
@@ -264,7 +422,6 @@
       if (e.key === 'ArrowRight') move(1);
       if (e.key === 'ArrowLeft') move(-1);
     });
-
     new Chart(document.getElementById('econChart'), {
       type: 'bar',
       data: {
@@ -272,10 +429,12 @@
         datasets: [{
           data: [82, 46, 62, 309],
           backgroundColor: ['#5B7A69', '#2B3036', '#D99B26', '#C85A32'],
-          borderRadius: 6
+          borderRadius: 8
         }]
       },
       options: {
+        responsive: true,
+        maintainAspectRatio: false,
         plugins: { legend: { display: false } },
         scales: { y: { beginAtZero: true, ticks: { callback: v => '₹' + v } } }
       }
