@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ROZ Companion — QR Onboarding Prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #EDEAE4;
+      --card: #F7F5F0;
+      --slate: #2B3036;
+      --muted: #5C636B;
+      --terracotta: #C85A32;
+      --sage: #5B7A69;
+      --amber: #D99B26;
+      --border: #D8D3C8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: #1E2226;
+      color: var(--slate);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      gap: 16px;
+    }
+    .phone {
+      width: 100%;
+      max-width: 390px;
+      min-height: 780px;
+      background: var(--bg);
+      border-radius: 36px;
+      padding: 28px 22px 24px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 22px;
+      letter-spacing: -0.02em;
+    }
+    .pill {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      display: inline-block;
+    }
+    .pill.terracotta { background: var(--terracotta); color: #fff; border-color: var(--terracotta); }
+    .pill.sage { background: var(--sage); color: #fff; border-color: var(--sage); }
+    .pill.amber { background: var(--amber); color: var(--slate); border-color: var(--amber); }
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 26px;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+    .sub { font-size: 14px; line-height: 1.45; color: var(--muted); }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card.dark { background: var(--slate); color: #fff; border-color: var(--slate); }
+    .label-mono {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      color: var(--terracotta);
+      letter-spacing: 0.04em;
+    }
+    .card.dark .label-mono { color: var(--amber); }
+    .chip-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .chip {
+      min-height: 44px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--slate);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .chip.active-slate { background: var(--slate); color: #fff; border-color: var(--slate); }
+    .chip.active-terra { background: var(--terracotta); color: #fff; border-color: var(--terracotta); }
+    .btn {
+      margin-top: auto;
+      width: 100%;
+      min-height: 52px;
+      border-radius: 14px;
+      border: none;
+      background: var(--slate);
+      color: #fff;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+    .btn.terra { background: var(--terracotta); }
+    .btn:active { transform: scale(0.98); }
+    .nav-back {
+      background: none;
+      border: none;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      color: var(--muted);
+      cursor: pointer;
+      text-align: left;
+      padding: 4px 0;
+    }
+    .screen { display: none; flex-direction: column; gap: 16px; flex: 1; }
+    .screen.active { display: flex; }
+    .dose-bar {
+      height: 10px;
+      background: rgba(255,255,255,0.18);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .dose-fill { height: 100%; width: 100%; background: var(--amber); transition: width 0.2s ease; }
+    .toggle-row { display: flex; justify-content: space-between; align-items: center; }
+    input[type="range"] { width: 100%; accent-color: var(--amber); }
+    .toast {
+      position: absolute;
+      bottom: 84px;
+      left: 22px;
+      right: 22px;
+      background: var(--slate);
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      display: none;
+    }
+    .toast.show { display: block; }
+    .step-dots { display: flex; gap: 8px; }
+    .dot {
+      width: 8px; height: 8px; border-radius: 50%; background: #5C636B; cursor: pointer;
+    }
+    .dot.active { background: var(--terracotta); width: 22px; border-radius: 999px; }
+  </style>
+</head>
+<body>
+  <div class="phone">
+    <div class="topbar">
+      <span class="brand">ROZ</span>
+      <span class="pill" id="step-badge">STEP 1 / 4</span>
+    </div>
+
+    <!-- SCREEN 1 -->
+    <section class="screen active" id="s1">
+      <h1>Quick check so you never guess.</h1>
+      <p class="sub">Tell us about your daily ride and how your skin feels when the helmet comes off.</p>
+
+      <div class="card">
+        <span class="label-mono">1. DAILY TWO-WHEELER RIDE</span>
+        <div class="chip-row" data-group="ride">
+          <button class="chip" data-val="< 20 min">&lt; 20 min</button>
+          <button class="chip active-slate" data-val="20–60 min">20–60 min</button>
+          <button class="chip" data-val="60+ min">60+ min</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="label-mono">2. SKIN AFTER HELMET COMES OFF</span>
+        <div class="chip-row" data-group="skin">
+          <button class="chip active-terra" data-val="Oily / Sweaty">Oily / Sweaty</button>
+          <button class="chip" data-val="Tight / Dry">Tight / Dry</button>
+          <button class="chip" data-val="Both">Both</button>
+        </div>
+      </div>
+
+      <button class="btn" onclick="go(2)">Build My 2-Habit Routine →</button>
+    </section>
+
+    <!-- SCREEN 2 -->
+    <section class="screen" id="s2">
+      <button class="nav-back" onclick="go(1)">← EDIT RIDE CHECK</button>
+      <h1>Your Daily Gear Routine</h1>
+      <p class="sub" id="routine-sub">Tailored for 20–60 min rides (Oily / Sweaty). Two 20-second habits.</p>
+
+      <div class="card">
+        <span class="pill terracotta">07:45 AM · BY BIKE KEYS</span>
+        <h2 style="font-family:'Space Grotesk',sans-serif;font-size:18px;">02 SHIELD · SPF 50 PA++++</h2>
+        <p class="sub">Tap a 2-finger line onto face &amp; neck. Absorbs in 15s—zero white cast, zero helmet grease.</p>
+      </div>
+
+      <div class="card">
+        <span class="pill sage">10:15 PM · SHOWER HOOK</span>
+        <h2 style="font-family:'Space Grotesk',sans-serif;font-size:18px;">01 RESET · Barrier Wash</h2>
+        <p class="sub">Squeeze to the 1-DOSE (2 mL) ring. Clears PM2.5 exhaust &amp; strap sweat without bar-soap dryness.</p>
+      </div>
+
+      <button class="btn terra" onclick="go(3)">See Exact Dosage Guide →</button>
+    </section>
+
+    <!-- SCREEN 3 -->
+    <section class="screen" id="s3">
+      <button class="nav-back" onclick="go(2)">← BACK TO ROUTINE</button>
+      <h1>How Much &amp; Why It Works</h1>
+
+      <div class="card dark">
+        <div class="toggle-row">
+          <span class="label-mono">MEASURE-WELL COLLAR</span>
+          <span class="label-mono" id="dose-readout">2.0 mL (1 DOSE)</span>
+        </div>
+        <div class="dose-bar"><div class="dose-fill" id="dose-fill"></div></div>
+        <input type="range" min="1" max="3" step="0.5" value="2" oninput="updateDose(this.value)" aria-label="Dosage test slider" />
+        <p style="font-size:13px;line-height:1.4;color:#EDEAE4;" id="dose-tip">Exact 1-DOSE fill. Flip cap → squeeze once to ring → tilt. Never over-pours.</p>
+      </div>
+
+      <div class="card">
+        <strong style="font-size:14px;">2% Niacinamide</strong>
+        <p class="sub">Calms helmet-strap redness and balances mid-day T-zone oil.</p>
+      </div>
+      <div class="card">
+        <strong style="font-size:14px;">Zinc PCA</strong>
+        <p class="sub">Keeps sweat-prone pores clear without stripping your skin barrier.</p>
+      </div>
+      <div class="card">
+        <strong style="font-size:14px;">Ectoin + Broad-Spectrum UV Filters</strong>
+        <p class="sub">Blocks UVA/UVB tanning; zero chalkiness on deep Indian skin tones.</p>
+      </div>
+
+      <button class="btn" onclick="go(4)">Track 45-Day Supply →</button>
+    </section>
+
+    <!-- SCREEN 4 -->
+    <section class="screen" id="s4">
+      <button class="nav-back" onclick="go(3)">← BACK TO DOSAGE</button>
+      <h1>Your Supply &amp; Refill</h1>
+
+      <div class="card">
+        <span class="pill amber">~12 DAYS LEFT</span>
+        <h2 style="font-family:'Space Grotesk',sans-serif;font-size:22px;">33 / 45 Days Protected</h2>
+        <p class="sub">300 mL Mono-PE Refill Pouch saves 78% plastic and drops your daily cost to ₹7.75/day.</p>
+      </div>
+
+      <div class="card">
+        <div class="toggle-row">
+          <div>
+            <span class="label-mono" style="color:var(--sage);">WHATSAPP NIGHTLY NUDGE</span>
+            <p class="sub" style="margin-top:4px;">10:00 PM: "Helmet off? 20-sec RESET wash."</p>
+          </div>
+          <input type="checkbox" checked onchange="toast(this.checked ? 'Nightly WhatsApp nudge enabled' : 'Nudge paused')" aria-label="Toggle WhatsApp reminder" style="width:20px;height:20px;accent-color:var(--sage);" />
+        </div>
+      </div>
+
+      <button class="btn terra" onclick="toast('Refill Pouch (₹349) added — ready for Blinkit / UPI checkout!')">Order Refill Pouch · ₹349 (UPI)</button>
+    </section>
+
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <div class="step-dots" aria-label="Screen navigation">
+    <div class="dot active" onclick="go(1)"></div>
+    <div class="dot" onclick="go(2)"></div>
+    <div class="dot" onclick="go(3)"></div>
+    <div class="dot" onclick="go(4)"></div>
+  </div>
+
+  <script>
+    let state = { ride: '20–60 min', skin: 'Oily / Sweaty' };
+
+    document.querySelectorAll('.chip-row').forEach(row => {
+      const group = row.dataset.group;
+      row.querySelectorAll('.chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          row.querySelectorAll('.chip').forEach(b => b.classList.remove('active-slate', 'active-terra'));
+          btn.classList.add(group === 'ride' ? 'active-slate' : 'active-terra');
+          state[group] = btn.dataset.val;
+          document.getElementById('routine-sub').textContent =
+            `Tailored for ${state.ride} rides (${state.skin}). Two 20-second habits.`;
+        });
+      });
+    });
+
+    function go(n) {
+      document.querySelectorAll('.screen').forEach((s, i) => s.classList.toggle('active', i === n - 1));
+      document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === n - 1));
+      document.getElementById('step-badge').textContent = `STEP ${n} / 4`;
+    }
+
+    function updateDose(v) {
+      const val = parseFloat(v);
+      document.getElementById('dose-readout').textContent = `${val.toFixed(1)} mL`;
+      document.getElementById('dose-fill').style.width = `${(val / 3) * 100}%`;
+      document.getElementById('dose-tip').textContent =
+        val === 2 ? 'Exact 1-DOSE fill. Flip cap → squeeze once to ring → tilt. Never over-pours.'
+        : val < 2 ? 'Under-dosed: squeeze until liquid reaches the raised 2 mL collar.'
+        : 'Collar stops excess flow—only 2.0 mL dispenses per tilt.';
+    }
+
+    function toast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2600);
+    }
+  </script>
+</body>
+</html>
