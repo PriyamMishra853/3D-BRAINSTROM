@@ -1,47 +1,87 @@
-# ROZ® Daily Gear — Brandstorm (IIT Roorkee) Round 2
+# UN'SKIP — Beginner Skincare Website
 
-> ***"Your helmet protects your head. What protects your face?"***
+> **"Skip the Confusion. Not the Care."**
 
-**ROZ Daily Gear** is a two-part, mechanically interlocking daily skincare system (**01 RESET Wash** + **02 SHIELD SPF 50**) engineered for **Indian daily two-wheeler commuters (ages 21–32)**.
+UN'SKIP is a routine-first beginner skincare system for male college students: **6 products** across **Dry, Oily, and Normal** skin types (**18 variants**). This repository contains the static-exportable Next.js showcase website.
 
----
-
-## Visual Identity, 3D Product Renders & Campaign Suite
-
-| Brand Logo Sheet | Hero 3D Product Render |
-| :---: | :---: |
-| ![ROZ Brand Identity Sheet](./assets/01-logo-sheet.jpg) | ![ROZ Twin-Lock Hero 3D](./assets/02-hero-3d-product.jpg) |
-
-| Exploded 3D CAD & Refill Pouch | Wet-Grip Ergonomics Macro |
-| :---: | :---: |
-| ![Exploded 3D CAD](./assets/03-exploded-3d-cad.jpg) | ![Wet-Grip Ergonomics](./assets/04-wet-grip-macro.jpg) |
-
-| Traffic-Signal OOH Campaign | Helmet-Check Station 3D |
-| :---: | :---: |
-| ![Campaign OOH](./assets/05-campaign-ooh.jpg) | ![Helmet-Check Station](./assets/06-helmet-station-3d.jpg) |
+*(Concept project. Products are not yet on sale.)*
 
 ---
 
-## Deliverables
+## Tech Stack
 
-| Deliverable | Link |
+- **Next.js (App Router)** with `output: "export"` for static hosting
+- **React 19** + **TypeScript** (`strict: true`)
+- **Tailwind CSS v4** with locked brand tokens (`#14243B` Ink Navy, `#F7F1E7` Warm Ivory, `#C88963` Clay, `#398C86` Mineral Teal, `#92A47A` Sage)
+- **Three.js / React Three Fiber / Drei** for lazy-loaded interactive 3D product & carton viewing
+- **Framer Motion** for gentle transitions (`prefers-reduced-motion` aware)
+- **Lucide** for interface icons
+
+---
+
+## Getting Started
+
+```bash
+npm install
+npm run dev
+```
+
+Open `http://localhost:3000`.
+
+To build the static export into `out/`:
+
+```bash
+npm run build
+```
+
+---
+
+## Adding 3D Models, Renders & QR Codes
+
+All asset paths are generated from one helper in [`src/lib/assets.ts`](src/lib/assets.ts). Place files inside `public/` using these exact filenames:
+
+| Asset | Path pattern |
 | :--- | :--- |
-| **Editorial Poster Suite (6 Posters + Slogans)** | [`posters/index.html`](./posters/index.html) |
-| **Visual 5-Slide Poster Deck (HTML/PDF)** | [`deck/index.html`](./deck/index.html) |
-| **Interactive 4-Screen QR Companion Prototype** | [`prototype/index.html`](./prototype/index.html) |
-| **Figma File (4 Screens + 5 Slides)** | [Open in Figma](https://www.figma.com/design/veiyKxjzkITbzDQkEdw7ci) |
-| **Canva 5-Slide Presentation** | [Open in Canva](https://canva.link/jpr86tyhondf26a) |
-| **Full 7-Phase Blueprint & Red-Team Critique** | [`docs/brandstorm-7-phase-blueprint.md`](./docs/brandstorm-7-phase-blueprint.md) |
-| **Design System Tokens** | [`design-system/roz-daily-gear/`](./design-system/roz-daily-gear/MASTER.md) |
+| **Bottle GLB** | `public/models/unskip_[NN]_[product]_[skin].glb` |
+| **Carton GLB** | `public/models/unskip_[NN]_[product]_[skin]_carton.glb` |
+| **Poster WebP** | `public/renders/[product]-[skin].webp` |
+| **QR PNG** | `public/qr/[product]-[skin].png` |
+
+Where:
+- `[NN]` + `[product]`: `01` `facewash`, `02` `cleanser`, `03` `sunscreen`, `04` `moisturizer`, `05` `serum`, `06` `lipbalm`
+- `[skin]`: `dry`, `oily`, `normal`
+
+### 3D Animation & Compression Notes
+- Name GLB animation clips **`Open`** and **`Close`** so the viewer's Open/Close buttons enable automatically.
+- Compress GLBs with Meshopt while preserving part names and animation clips.
+- If any GLB or WebP file is missing, the site automatically shows a labelled placeholder and keeps every page functional.
 
 ---
 
-## Catchy Slogan System
-- **Hero OOH:** *"YOUR HELMET PROTECTS YOUR HEAD. WHAT PROTECTS YOUR FACE?"*
-- **Product Tagline:** *"RIDE DIRTY. LAND CLEAN."*
-- **Dosage / Refill:** *"ONE DOSE. ZERO WASTE."*
-- **Ergonomics:** *"ONE THUMB. TEN SECONDS."*
-- **Trial Station:** *"TRY IT BEFORE YOU RIDE."*
-- **Brand Promise:** *"ROZ = EVERY DAY."*
+## Editing Copy & Data
 
-*Visual concept renders and logo sheet generated with Nano Banana (`image-generator`) and logged for Brandstorm AI disclosure.*
+All product copy, sizes, variants, caution text, and ingredients live in typed data files:
+- [`src/data/products.ts`](src/data/products.ts) — product metadata, locked copy, and build-time validation for all 18 variants.
+- [`src/data/ingredients.ts`](src/data/ingredients.ts) — plain-language ingredient descriptions and product mappings.
+- [`public/brand/unskip_logo.svg`](public/brand/unskip_logo.svg) — official vector wordmark.
+
+---
+
+## Deployment (Vercel)
+
+This repository includes [`vercel.json`](vercel.json) and [`.env.example`](.env.example) preconfigured for Next.js static export (`output: "export"`).
+
+1. Import `PriyamMishra853/3D-BRAINSTROM` in [Vercel](https://vercel.com/new).
+2. Leave **Framework Preset** as **Next.js** (Vercel detects `output: "export"` automatically and serves `out/`).
+3. *(Optional)* Set `NEXT_PUBLIC_SITE_URL` in **Project Settings → Environment Variables** (no trailing slash). If unset on Vercel, it automatically falls back to `VERCEL_PROJECT_PRODUCTION_URL`.
+4. Click **Deploy**.
+
+### Other Static Hosts
+
+Build locally with:
+
+```bash
+NEXT_PUBLIC_SITE_URL=https://your-domain.com npm run build
+```
+
+Deploy the generated `out/` directory to Cloudflare Pages, Netlify, GitHub Pages, or S3.
