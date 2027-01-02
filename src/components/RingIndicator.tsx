@@ -38,7 +38,7 @@ export function RingIndicator({
             className={`${dotClass} rounded-full border-2`}
             style={{
               borderColor: meta.accentColor,
-              backgroundColor: "#F7F1E7",
+              backgroundColor: "#F7F5F0",
             }}
           />
         ))}

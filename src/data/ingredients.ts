@@ -19,17 +19,17 @@ const INGREDIENT_DEFINITIONS: Array<{
     key: "glycerin",
     name: "Glycerin",
     plainMeaning:
-      "Draws moisture into the outer layer of skin so washing or moisturizing does not feel drying.",
+      "Attracts and holds water in the outer layer of skin so washing or moisturizing does not feel drying.",
   },
   {
     key: "panthenol",
     name: "Panthenol",
     plainMeaning:
-      "A form of vitamin B5 that helps keep skin feeling soft and calm after cleansing.",
+      "Vitamin B5 that soothes skin and keeps it feeling comfortable after washing.",
   },
   {
-    key: "ceramides",
-    name: "Ceramides",
+    key: "ceramide-np",
+    name: "Ceramide NP",
     plainMeaning:
       "Skin-identical lipids that support the outer moisture barrier.",
   },
@@ -37,37 +37,121 @@ const INGREDIENT_DEFINITIONS: Array<{
     key: "salicylic-acid",
     name: "Salicylic Acid",
     plainMeaning:
-      "An oil-soluble exfoliant that helps clear excess oil and buildup inside pores.",
+      "An oil-soluble exfoliant that helps unclog pores and clear extra oil.",
+  },
+  {
+    key: "coco-betaine",
+    name: "Coco-Betaine",
+    plainMeaning:
+      "A gentle coconut-derived cleanser that lifts daily oil and grime without harshness.",
+  },
+  {
+    key: "betaine",
+    name: "Betaine",
+    plainMeaning:
+      "An amino-acid humectant that helps skin hold water comfortably.",
+  },
+  {
+    key: "sodium-cocoyl-glycinate",
+    name: "Sodium Cocoyl Glycinate",
+    plainMeaning:
+      "A mild amino-acid cleansing agent that rinses clean without leaving tightness.",
+  },
+  {
+    key: "sodium-cocoyl-isethionate",
+    name: "Sodium Cocoyl Isethionate",
+    plainMeaning:
+      "A creamy, gentle surfactant suited for dry or easily tight skin.",
+  },
+  {
+    key: "allantoin",
+    name: "Allantoin",
+    plainMeaning:
+      "A calming skin-soothing molecule commonly used to reduce surface roughness.",
   },
   {
     key: "niacinamide",
     name: "Niacinamide",
     plainMeaning:
-      "A form of vitamin B3 commonly used to help balance surface oil and support an even skin feel.",
+      "Vitamin B3 used to help balance surface oil and calm uneven tone.",
   },
   {
-    key: "mild-amino-acid-cleansers",
-    name: "Mild Amino Acid Cleansers",
+    key: "decyl-glucoside",
+    name: "Decyl Glucoside",
     plainMeaning:
-      "Gentle cleansing agents that lift sweat and daily dirt without leaving skin feeling tight.",
+      "A mild sugar-derived cleanser designed to rinse away sunscreen cleanly.",
+  },
+  {
+    key: "lauryl-glucoside",
+    name: "Lauryl Glucoside",
+    plainMeaning:
+      "A gentle plant-derived cleanser that lifts buildup smoothly at night.",
+  },
+  {
+    key: "cocamidopropyl-betaine",
+    name: "Cocamidopropyl Betaine",
+    plainMeaning:
+      "A soft-lathering gentle cleansing agent that supports skin comfort.",
+  },
+  {
+    key: "aloe-barbadensis-leaf-juice",
+    name: "Aloe Barbadensis Leaf Juice",
+    plainMeaning:
+      "Light botanical hydration that leaves skin feeling calm after cleansing.",
   },
   {
     key: "squalane",
     name: "Squalane",
     plainMeaning:
-      "A lightweight, non-greasy emollient that helps soften dry areas.",
+      "A lightweight, non-greasy emollient that softens dry areas and supports skin comfort.",
   },
   {
-    key: "mild-gel-cleansers",
-    name: "Mild Gel Cleansers",
+    key: "urea",
+    name: "Urea",
     plainMeaning:
-      "Water-based surfactants designed to rinse away sunscreen and oil cleanly.",
+      "Holds water inside dry outer layers while gently smoothing flaky, rough patches.",
   },
   {
-    key: "light-emollients",
-    name: "Light Emollients",
+    key: "cholesterol",
+    name: "Cholesterol",
     plainMeaning:
-      "Softening ingredients that help rinse-off cleansers glide smoothly without heavy residue.",
+      "Works alongside Ceramide NP to reinforce the skin's natural moisture barrier.",
+  },
+  {
+    key: "sodium-hyaluronate",
+    name: "Sodium Hyaluronate",
+    plainMeaning:
+      "Water-binding salt form of hyaluronic acid that hydrates without oiliness.",
+  },
+  {
+    key: "dimethicone",
+    name: "Dimethicone",
+    plainMeaning:
+      "Forms a breathable, non-greasy protective seal to keep moisture inside.",
+  },
+  {
+    key: "sodium-pca",
+    name: "Sodium PCA",
+    plainMeaning:
+      "A naturally occurring humectant that binds water in normal or balanced skin.",
+  },
+  {
+    key: "trehalose",
+    name: "Trehalose",
+    plainMeaning:
+      "A plant sugar humectant that helps skin hold onto hydration in dry AC or wind.",
+  },
+  {
+    key: "sodium-ascorbyl-phosphate",
+    name: "Sodium Ascorbyl Phosphate",
+    plainMeaning:
+      "A gentle, stable Vitamin C derivative that helps brighten dull skin tone.",
+  },
+  {
+    key: "tocopherol",
+    name: "Tocopherol",
+    plainMeaning:
+      "Vitamin E antioxidant that helps protect skin lipids alongside UV filters.",
   },
   {
     key: "zinc-oxide",
@@ -79,49 +163,37 @@ const INGREDIENT_DEFINITIONS: Array<{
     key: "uvinul-a-plus",
     name: "Uvinul A Plus",
     plainMeaning:
-      "A modern UV filter that helps protect against UVA rays.",
+      "DHHB modern UVA filter that helps guard against tanning and photoaging.",
   },
   {
     key: "tinosorb-s",
     name: "Tinosorb S",
     plainMeaning:
-      "A broad-spectrum UV filter that helps cover both UVA and UVB wavelengths.",
+      "BEMT broad-spectrum UV filter covering both UVA and UVB wavelengths.",
   },
   {
     key: "silica",
     name: "Silica",
     plainMeaning:
-      "A fine mineral powder that absorbs surface shine for a less glossy finish.",
-  },
-  {
-    key: "hyaluronic-acid",
-    name: "Hyaluronic Acid",
-    plainMeaning:
-      "A water-binding humectant that helps skin hold onto surface hydration.",
+      "Fine mineral powder that reduces shine for a clean matte finish.",
   },
   {
     key: "zinc-pca",
     name: "Zinc PCA",
     plainMeaning:
-      "A zinc salt paired with a skin-conditioning molecule to help manage excess surface oil.",
-  },
-  {
-    key: "beeswax",
-    name: "Beeswax",
-    plainMeaning:
-      "A natural wax that forms a light seal on lips to slow moisture loss.",
+      "Helps control excess surface shine and sebum buildup throughout the day.",
   },
   {
     key: "shea-butter",
     name: "Shea Butter",
     plainMeaning:
-      "A rich plant butter that softens dry or chapped lips.",
+      "Rich plant butter that softens dry or chapped lips.",
   },
   {
     key: "vitamin-e",
     name: "Vitamin E",
     plainMeaning:
-      "An antioxidant commonly included to condition lips and keep the balm stable.",
+      "An antioxidant that conditions lips and protects balm freshness.",
   },
 ];
 

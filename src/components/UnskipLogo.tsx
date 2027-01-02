@@ -3,7 +3,7 @@
 import React from "react";
 
 interface UnskipLogoProps {
-  variant?: "on-ivory" | "on-navy";
+  variant?: "auto" | "on-ivory" | "on-navy";
   width?: number;
   withClearSpace?: boolean;
   className?: string;
@@ -16,20 +16,24 @@ const CHECKMARK_PATH =
   "M455.1,12.0 L458.3,12.2 L464.8,14.2 L467.2,16.8 L468.9,17.2 L470.2,19.8 L471.8,21.2 L473.8,26.3 L474.0,29.1 L473.8,32.3 L471.8,38.8 L470.2,40.2 L469.8,41.8 L468.2,43.2 L467.8,44.8 L466.2,46.2 L465.8,47.8 L464.2,49.2 L463.8,50.8 L462.2,52.2 L461.8,53.8 L460.2,55.2 L457.8,59.8 L455.2,62.2 L454.8,63.8 L453.2,65.2 L452.8,66.8 L451.2,68.2 L450.8,69.8 L449.2,71.2 L448.8,72.8 L447.2,74.2 L446.8,75.8 L445.2,77.2 L444.8,78.8 L443.2,80.2 L442.8,81.8 L441.2,83.2 L440.8,84.8 L439.2,86.2 L438.8,87.8 L437.2,89.2 L434.8,93.8 L432.2,96.2 L431.8,97.8 L430.2,99.2 L429.8,100.8 L428.2,102.2 L427.8,103.8 L426.2,105.2 L425.8,106.8 L424.2,108.2 L422.9,110.8 L420.2,112.2 L418.8,113.8 L412.9,115.9 L407.7,115.8 L401.3,113.8 L396.1,109.8 L394.8,107.1 L383.1,95.8 L381.8,93.1 L371.1,82.8 L369.8,80.2 L368.2,78.8 L366.2,73.6 L366.0,70.5 L366.2,66.4 L367.8,63.7 L368.2,61.3 L369.8,59.8 L371.1,57.2 L373.8,55.8 L375.3,54.1 L380.8,52.2 L387.2,52.2 L390.3,53.8 L392.7,54.2 L394.2,55.8 L395.8,56.2 L398.8,59.2 L400.1,61.8 L407.1,68.8 L408.5,68.9 L409.2,67.2 L410.8,65.8 L411.2,64.2 L412.8,62.8 L413.2,61.2 L414.8,59.8 L415.2,58.2 L416.8,56.8 L417.2,55.2 L418.8,53.8 L419.2,52.2 L420.8,50.8 L421.2,49.2 L422.8,47.8 L423.2,46.2 L424.8,44.8 L425.2,43.2 L426.8,41.8 L427.2,40.2 L428.8,38.8 L429.2,37.2 L431.8,34.8 L432.2,33.2 L433.8,31.8 L434.2,30.2 L435.8,28.8 L436.2,27.2 L437.8,25.8 L440.2,21.2 L442.8,18.8 L443.2,17.2 L449.3,13.2 Z";
 
 export function UnskipLogo({
-  variant = "on-ivory",
+  variant = "auto",
   width = 112,
   withClearSpace = true,
   className = "",
 }: UnskipLogoProps) {
-  const safeWidth = Math.max(88, width);
+  const safeWidth = Math.max(72, width);
   const height = Math.round((safeWidth * 290) / 1068);
-  // Clear space equals the height of the check mark (~36% of logo height)
-  const clearSpace = withClearSpace ? Math.round(height * 0.36) : 0;
-  const letterFill = variant === "on-navy" ? "#F7F1E7" : "#14243B";
+  const clearSpace = withClearSpace ? Math.round(height * 0.25) : 0;
+  const letterFill =
+    variant === "on-navy"
+      ? "#F7F5F0"
+      : variant === "on-ivory"
+        ? "#101828"
+        : "currentColor";
 
   return (
     <span
-      className={`inline-flex items-center justify-center ${className}`}
+      className={`inline-flex items-center justify-center text-ink ${className}`}
       style={{ padding: clearSpace }}
     >
       <svg
@@ -39,12 +43,13 @@ export function UnskipLogo({
         height={height}
         role="img"
         aria-label="UN'SKIP"
-        style={{ minWidth: 88 }}
+        className="h-auto w-full"
+        style={{ minWidth: 72 }}
       >
         <g fill={letterFill} fillRule="evenodd">
           <path d={LETTERS_PATH} />
         </g>
-        <g fill="#C88963" fillRule="evenodd">
+        <g fill="#FF7A30" fillRule="evenodd">
           <path d={CHECKMARK_PATH} />
         </g>
       </svg>

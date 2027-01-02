@@ -8,11 +8,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
     "",
     "/find",
+    "/result",
     "/products",
     "/ingredients",
     "/routine",
     "/challenge",
     "/packaging",
+    "/learn",
     "/about",
   ].map((path) => ({
     url: `${SITE_URL}${path}`,

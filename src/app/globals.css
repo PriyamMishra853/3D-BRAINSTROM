@@ -1,67 +1,135 @@
 @import "tailwindcss";
 
 @theme {
-  --color-navy: #14243B;
-  --color-ivory: #F7F1E7;
+  --color-navy: #101828;
+  --color-navy-tint: #1E2C47;
+  --color-ivory: #F7F5F0;
+  --color-ivory-deep: #EFEAE0;
+
   --color-clay: #C88963;
   --color-teal: #398C86;
   --color-sage: #92A47A;
-
-  --color-navy-tint: #233856;
-  --color-ivory-deep: #EFE6D6;
   --color-clay-tint: #F3E6DC;
   --color-teal-tint: #E0ECEA;
   --color-sage-tint: #E9EDE2;
 
+  --color-morning: #FF7A30;
+  --color-night: #4C7DFF;
+  --color-anytime: #2EAD74;
+
+  --color-canvas: var(--bg-canvas);
+  --color-elevated: var(--bg-elevated);
+  --color-subtle: var(--bg-subtle);
+  --color-ink: var(--text-primary);
+  --color-muted: var(--text-muted);
+  --color-line: var(--border-subtle);
+  --color-mode: var(--mode-accent);
+  --color-mode-soft: var(--mode-accent-soft);
+  --color-mode-ink: var(--mode-accent-ink);
+  --color-cta-bg: var(--cta-bg);
+  --color-cta-ink: var(--cta-ink);
+
   --font-heading: var(--font-space-grotesk), system-ui, sans-serif;
-  --font-body: var(--font-manrope), system-ui, sans-serif;
+  --font-body: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, monospace;
+}
+
+:root,
+[data-time-mode="morning"] {
+  --bg-canvas: #F7F5F0;
+  --bg-elevated: #FFFFFF;
+  --bg-subtle: #EFEAE0;
+  --border-subtle: rgba(16, 24, 40, 0.12);
+  --text-primary: #101828;
+  --text-muted: #475467;
+  --mode-accent: #FF7A30;
+  --mode-accent-soft: #FFF1E8;
+  --mode-accent-ink: #8C3405;
+  --stage-bg: #F2EDE4;
+  --cta-bg: #101828;
+  --cta-ink: #F7F5F0;
+  --header-bg: rgba(247, 245, 240, 0.92);
+}
+
+[data-time-mode="night"] {
+  --bg-canvas: #101828;
+  --bg-elevated: #182338;
+  --bg-subtle: #0C1322;
+  --border-subtle: rgba(247, 245, 240, 0.15);
+  --text-primary: #F7F5F0;
+  --text-muted: #B8C4D9;
+  --mode-accent: #4C7DFF;
+  --mode-accent-soft: rgba(76, 125, 255, 0.18);
+  --mode-accent-ink: #DCE6FF;
+  --stage-bg: #0D1524;
+  --cta-bg: #4C7DFF;
+  --cta-ink: #FFFFFF;
+  --header-bg: rgba(16, 24, 40, 0.92);
+}
+
+[data-time-mode="anytime"] {
+  --bg-canvas: #F7F5F0;
+  --bg-elevated: #FFFFFF;
+  --bg-subtle: #EAF4EE;
+  --border-subtle: rgba(16, 24, 40, 0.12);
+  --text-primary: #101828;
+  --text-muted: #475467;
+  --mode-accent: #2EAD74;
+  --mode-accent-soft: #E7F7EF;
+  --mode-accent-ink: #0F5938;
+  --stage-bg: #EDF5F0;
+  --cta-bg: #101828;
+  --cta-ink: #F7F5F0;
+  --header-bg: rgba(247, 245, 240, 0.92);
 }
 
 @layer base {
   html {
-    background-color: #F7F1E7;
-    color: #14243B;
-    font-family: var(--font-manrope), system-ui, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-inter), system-ui, sans-serif;
     font-size: 16px;
     line-height: 1.6;
     scroll-behavior: smooth;
     overflow-x: hidden;
+    transition: background-color 300ms ease, color 250ms ease;
   }
 
   body {
-    background-color: #F7F1E7;
-    color: #14243B;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
     min-height: 100vh;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
+    transition: background-color 300ms ease, color 250ms ease;
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-space-grotesk), system-ui, sans-serif;
-    color: #14243B;
-    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    letter-spacing: -0.025em;
   }
 
   h1 {
-    font-size: clamp(2.125rem, 4.5vw, 3.75rem);
-    line-height: 1.08;
+    font-size: clamp(2.2rem, 4.6vw, 3.85rem);
+    line-height: 1.06;
     font-weight: 700;
   }
 
   h2 {
-    font-size: clamp(1.625rem, 3vw, 2.5rem);
+    font-size: clamp(1.625rem, 3vw, 2.45rem);
     line-height: 1.15;
     font-weight: 700;
   }
 
   h3 {
-    font-size: clamp(1.25rem, 2vw, 1.625rem);
+    font-size: clamp(1.2rem, 2vw, 1.55rem);
     line-height: 1.25;
-    font-weight: 500;
+    font-weight: 600;
   }
 
   :focus-visible {
-    outline: 2px solid #14243B;
+    outline: 2px solid var(--mode-accent);
     outline-offset: 3px;
   }
 }
@@ -78,7 +146,34 @@
 }
 
 .card-surface {
-  border-radius: 16px;
-  border: 1px solid rgba(20, 36, 59, 0.12);
-  box-shadow: 0 2px 12px rgba(20, 36, 59, 0.04);
+  border-radius: 20px;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 4px 20px rgba(16, 24, 40, 0.05);
+  transition: background-color 300ms ease, border-color 250ms ease, transform 200ms ease;
+}
+
+.tabular-mono {
+  font-family: var(--font-ibm-plex-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #101828 !important;
+  }
+  .print-a6-card {
+    width: 105mm !important;
+    min-height: 148mm !important;
+    margin: 0 auto !important;
+    border: 1.5pt solid #101828 !important;
+    box-shadow: none !important;
+    page-break-inside: avoid !important;
+  }
 }

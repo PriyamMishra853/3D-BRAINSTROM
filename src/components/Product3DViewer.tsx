@@ -1,17 +1,24 @@
 "use client";
 
-import React, { Suspense, useEffect, useMemo, useRef, useState } from "react";
+import React, { Suspense, useEffect, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { ContactShadows, OrbitControls } from "@react-three/drei";
+import {
+  ContactShadows,
+  Environment,
+  Lightformer,
+  OrbitControls,
+} from "@react-three/drei";
 import * as THREE from "three";
-import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
-import { getAssetPaths, type ProductKey, type SkinKey } from "@/lib/assets";
+import type { ProductKey, SkinKey } from "@/lib/assets";
 import { PRODUCT_MAP, SKIN_META } from "@/data/products";
+import { createBottleLabelTexture } from "@/lib/bottleLabelTexture";
+import { useThemeMode } from "@/context/ThemeModeContext";
 import { ProductPoster } from "@/components/ProductPoster";
+import { Catalog3DBottle } from "@/components/Catalog3DBottle";
 
-export type CameraPreset = "front" | "back" | "side";
-export type ViewerMode = "bottle" | "box";
+export type CameraPreset = "hero" | "front" | "back" | "side" | "rings";
+export type ViewerMode = "bottle" | "box" | "collector";
 
 interface Product3DViewerProps {
   productKey: ProductKey;
@@ -20,246 +27,83 @@ interface Product3DViewerProps {
   autoRotate?: boolean;
   cameraPreset?: CameraPreset;
   exploded?: boolean;
+  highlightRings?: boolean;
+  showViewToggle?: boolean;
   animationAction?: "Open" | "Close" | null;
   onClipsDetected?: (clips: { hasOpen: boolean; hasClose: boolean }) => void;
   controlSignal?: { type: "left" | "right" | "zoomIn" | "reset"; seq: number } | null;
   className?: string;
 }
 
-function ProceduralProductFallback({
+function SlideBoxCAD({
   productKey,
   skin,
-  mode,
   exploded,
-  animationAction,
+  isOpen,
   autoRotate,
   reducedMotion,
 }: {
   productKey: ProductKey;
   skin: SkinKey;
-  mode: ViewerMode;
   exploded: boolean;
-  animationAction: "Open" | "Close" | null;
+  isOpen: boolean;
   autoRotate: boolean;
   reducedMotion: boolean;
 }) {
   const groupRef = useRef<THREE.Group>(null);
-  const capRef = useRef<THREE.Mesh>(null);
-  const skinMeta = SKIN_META[skin];
-  const color = skinMeta.accentColor;
+  const drawerRef = useRef<THREE.Group>(null);
+  const [cardTexture, setCardTexture] = useState<THREE.CanvasTexture | null>(
+    null
+  );
+
+  useEffect(() => {
+    const tex = createBottleLabelTexture(productKey, skin);
+    setCardTexture(tex);
+    return () => {
+      tex.dispose();
+    };
+  }, [productKey, skin]);
 
   useFrame((_, delta) => {
     if (groupRef.current && autoRotate && !reducedMotion) {
-      groupRef.current.rotation.y += delta * 0.35;
+      groupRef.current.rotation.y += delta * 0.3;
     }
-    if (capRef.current) {
-      const targetY =
-        exploded || animationAction === "Open"
-          ? productKey === "lipbalm"
-            ? 0.95
-            : 1.35
-          : productKey === "lipbalm"
-            ? 0.55
-            : 0.92;
-      capRef.current.position.y = THREE.MathUtils.lerp(
-        capRef.current.position.y,
-        targetY,
-        0.1
+    if (drawerRef.current) {
+      drawerRef.current.position.x = THREE.MathUtils.lerp(
+        drawerRef.current.position.x,
+        exploded || isOpen ? 0.72 : 0,
+        0.12
       );
     }
   });
 
-  if (mode === "box") {
-    return (
-      <group ref={groupRef} position={[0, 0, 0]}>
-        {/* Outer sleeve */}
-        <mesh position={[0, 0.05, 0]} castShadow>
-          <boxGeometry args={[1.15, 2.05, 0.72]} />
-          <meshStandardMaterial color="#F7F1E7" roughness={0.78} metalness={0.02} />
+  const color = SKIN_META[skin].accentColor;
+
+  return (
+    <group ref={groupRef} position={[0, -0.05, 0]}>
+      {/* Recyclable Outer Sleeve */}
+      <mesh castShadow receiveShadow>
+        <boxGeometry args={[1.18, 2.02, 0.64]} />
+        <meshStandardMaterial color="#F7F5F0" roughness={0.82} metalness={0.02} />
+      </mesh>
+      {/* Front Skin-Color Die-Cut Window */}
+      <mesh position={[0, 0.18, 0.325]} rotation={[Math.PI / 2, 0, 0]}>
+        <cylinderGeometry args={[0.26, 0.26, 0.02, 32]} />
+        <meshStandardMaterial color={color} roughness={0.42} metalness={0.06} />
+      </mesh>
+      {/* Pull-Out Inner Drawer + Routine Card */}
+      <group ref={drawerRef}>
+        <mesh position={[0, 0, 0.01]} castShadow>
+          <boxGeometry args={[1.08, 1.88, 0.56]} />
+          <meshStandardMaterial color={color} roughness={0.55} metalness={0.04} />
         </mesh>
-        {/* Inner drawer */}
-        <mesh
-          position={[0, exploded || animationAction === "Open" ? 0.55 : 0.05, 0.02]}
-          castShadow
-        >
-          <boxGeometry args={[1.04, 1.92, 0.64]} />
-          <meshStandardMaterial color={color} roughness={0.62} metalness={0.04} />
-        </mesh>
+        {cardTexture && (
+          <mesh position={[0.12, 0.16, 0.31]} castShadow>
+            <boxGeometry args={[0.82, 1.32, 0.03]} />
+            <meshStandardMaterial map={cardTexture} roughness={0.6} />
+          </mesh>
+        )}
       </group>
-    );
-  }
-
-  const isWideOval = productKey === "facewash" || productKey === "sunscreen";
-  const isSmall = productKey === "lipbalm";
-  const bodyScale: [number, number, number] = isSmall
-    ? [0.42, 0.88, 0.42]
-    : isWideOval
-      ? [0.76, 1.55, 0.46]
-      : [0.58, 1.6, 0.58];
-
-  return (
-    <group ref={groupRef} position={[0, 0, 0]}>
-      {/* Main body */}
-      <mesh position={[0, 0, 0]} scale={bodyScale} castShadow>
-        <cylinderGeometry args={[0.72, 0.72, 1, 36]} />
-        <meshStandardMaterial color={color} roughness={0.48} metalness={0.04} />
-      </mesh>
-
-      {/* Ivory label panel */}
-      <mesh
-        position={[0, 0.02, isWideOval ? 0.34 : 0.43]}
-        scale={[bodyScale[0] * 0.9, bodyScale[1] * 0.65, 0.02]}
-      >
-        <boxGeometry args={[1, 1, 1]} />
-        <meshStandardMaterial color="#F7F1E7" roughness={0.65} metalness={0.02} />
-      </mesh>
-
-      {/* Tactile rings */}
-      {Array.from({ length: skinMeta.ringCount }).map((_, idx) => (
-        <mesh
-          key={idx}
-          position={[0, -0.52 + idx * 0.09, 0]}
-          rotation={[Math.PI / 2, 0, 0]}
-          scale={[bodyScale[0] * 0.74, bodyScale[2] * 0.74, 1]}
-        >
-          <torusGeometry args={[1, 0.03, 12, 36]} />
-          <meshStandardMaterial color={color} roughness={0.42} metalness={0.05} />
-        </mesh>
-      ))}
-
-      {/* Navy cap */}
-      <mesh
-        ref={capRef}
-        position={[0, isSmall ? 0.55 : 0.92, 0]}
-        scale={[bodyScale[0] * 0.72, isSmall ? 0.32 : 0.38, bodyScale[2] * 0.72]}
-        castShadow
-      >
-        <cylinderGeometry args={[0.75, 0.75, 1, 32]} />
-        <meshStandardMaterial color="#14243B" roughness={0.38} metalness={0.08} />
-      </mesh>
-    </group>
-  );
-}
-
-function LoadedGLBModel({
-  url,
-  autoRotate,
-  reducedMotion,
-  exploded,
-  animationAction,
-  onClipsDetected,
-  onMissing,
-}: {
-  url: string;
-  autoRotate: boolean;
-  reducedMotion: boolean;
-  exploded: boolean;
-  animationAction: "Open" | "Close" | null;
-  onClipsDetected?: (clips: { hasOpen: boolean; hasClose: boolean }) => void;
-  onMissing: () => void;
-}) {
-  const [scene, setScene] = useState<THREE.Group | null>(null);
-  const mixerRef = useRef<THREE.AnimationMixer | null>(null);
-  const clipsRef = useRef<THREE.AnimationClip[]>([]);
-  const basePositionsRef = useRef<Map<THREE.Object3D, THREE.Vector3>>(new Map());
-  const wrapperRef = useRef<THREE.Group>(null);
-
-  useEffect(() => {
-    let active = true;
-    const loader = new GLTFLoader();
-    let loadedRoot: THREE.Group | null = null;
-
-    loader.load(
-      url,
-      (gltf) => {
-        if (!active) return;
-        loadedRoot = gltf.scene;
-        const baseMap = new Map<THREE.Object3D, THREE.Vector3>();
-        gltf.scene.traverse((obj) => {
-          baseMap.set(obj, obj.position.clone());
-        });
-        basePositionsRef.current = baseMap;
-
-        clipsRef.current = gltf.animations || [];
-        const hasOpen = clipsRef.current.some((c) => c.name === "Open");
-        const hasClose = clipsRef.current.some((c) => c.name === "Close");
-        onClipsDetected?.({ hasOpen, hasClose });
-
-        if (clipsRef.current.length > 0) {
-          mixerRef.current = new THREE.AnimationMixer(gltf.scene);
-        }
-        setScene(gltf.scene);
-      },
-      undefined,
-      () => {
-        if (!active) return;
-        onClipsDetected?.({ hasOpen: false, hasClose: false });
-        onMissing();
-      }
-    );
-
-    return () => {
-      active = false;
-      mixerRef.current?.stopAllAction();
-      mixerRef.current = null;
-      if (loadedRoot) {
-        loadedRoot.traverse((obj) => {
-          if (obj instanceof THREE.Mesh) {
-            obj.geometry?.dispose();
-            const mats = Array.isArray(obj.material)
-              ? obj.material
-              : [obj.material];
-            mats.forEach((m) => {
-              if (!m) return;
-              Object.values(m).forEach((val) => {
-                if (val instanceof THREE.Texture) val.dispose();
-              });
-              m.dispose();
-            });
-          }
-        });
-      }
-    };
-  }, [url, onClipsDetected, onMissing]);
-
-  useEffect(() => {
-    if (!animationAction || !mixerRef.current) return;
-    const clip = clipsRef.current.find((c) => c.name === animationAction);
-    if (!clip) return;
-    mixerRef.current.stopAllAction();
-    const action = mixerRef.current.clipAction(clip);
-    action.setLoop(THREE.LoopOnce, 1);
-    action.clampWhenFinished = true;
-    action.reset().play();
-  }, [animationAction]);
-
-  useFrame((_, delta) => {
-    mixerRef.current?.update(delta);
-    if (wrapperRef.current && autoRotate && !reducedMotion) {
-      wrapperRef.current.rotation.y += delta * 0.35;
-    }
-    if (scene) {
-      let idx = 0;
-      scene.traverse((obj) => {
-        const base = basePositionsRef.current.get(obj);
-        if (!base) return;
-        if (obj !== scene && obj.children.length === 0) {
-          const offset = exploded ? (idx % 2 === 0 ? 0.18 : -0.12) : 0;
-          obj.position.y = THREE.MathUtils.lerp(
-            obj.position.y,
-            base.y + offset,
-            0.12
-          );
-          idx += 1;
-        }
-      });
-    }
-  });
-
-  if (!scene) return null;
-  return (
-    <group ref={wrapperRef}>
-      <primitive object={scene} />
     </group>
   );
 }
@@ -277,10 +121,22 @@ function SceneCameraController({
     const ctrl = controlsRef.current;
     if (!ctrl) return;
     const cam = ctrl.object;
-    if (cameraPreset === "front") cam.position.set(0, 0.25, 3.6);
-    if (cameraPreset === "back") cam.position.set(0, 0.25, -3.6);
-    if (cameraPreset === "side") cam.position.set(3.6, 0.25, 0);
-    ctrl.target.set(0, 0, 0);
+    if (cameraPreset === "hero") {
+      cam.position.set(1.35, 0.55, 2.85);
+      ctrl.target.set(0, 0, 0);
+    } else if (cameraPreset === "front") {
+      cam.position.set(0, 0.2, 3.15);
+      ctrl.target.set(0, 0, 0);
+    } else if (cameraPreset === "back") {
+      cam.position.set(0, 0.2, -3.15);
+      ctrl.target.set(0, 0, 0);
+    } else if (cameraPreset === "side") {
+      cam.position.set(3.15, 0.2, 0);
+      ctrl.target.set(0, 0, 0);
+    } else if (cameraPreset === "rings") {
+      cam.position.set(0.7, -0.25, 2.15);
+      ctrl.target.set(0, -0.32, 0);
+    }
     ctrl.update();
   }, [cameraPreset]);
 
@@ -298,11 +154,11 @@ function SceneCameraController({
       cam.position.copy(ctrl.target).add(offset);
     } else if (controlSignal.type === "zoomIn") {
       offset.multiplyScalar(0.82);
-      if (offset.length() >= 1.8) {
+      if (offset.length() >= 1.55) {
         cam.position.copy(ctrl.target).add(offset);
       }
     } else if (controlSignal.type === "reset") {
-      cam.position.set(0, 0.25, 3.6);
+      cam.position.set(1.35, 0.55, 2.85);
       ctrl.target.set(0, 0, 0);
     }
     ctrl.update();
@@ -312,10 +168,10 @@ function SceneCameraController({
     <OrbitControls
       ref={controlsRef}
       enablePan={false}
-      minDistance={1.8}
-      maxDistance={6}
-      minPolarAngle={Math.PI / 5}
-      maxPolarAngle={Math.PI / 1.75}
+      minDistance={1.55}
+      maxDistance={6.0}
+      minPolarAngle={Math.PI / 6}
+      maxPolarAngle={Math.PI / 1.72}
     />
   );
 }
@@ -325,30 +181,36 @@ export function Product3DViewer({
   skin,
   mode = "bottle",
   autoRotate = true,
-  cameraPreset = "front",
+  cameraPreset = "hero",
   exploded = false,
+  highlightRings = false,
+  showViewToggle = false,
   animationAction = null,
   onClipsDetected,
   controlSignal = null,
   className = "",
 }: Product3DViewerProps) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const { timeMode } = useThemeMode();
   const [inView, setInView] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
-  const [modelMissing, setModelMissing] = useState(false);
   const [webglError, setWebglError] = useState(false);
-
-  const assets = useMemo(
-    () => getAssetPaths(productKey, skin),
-    [productKey, skin]
+  const [surfaceView, setSurfaceView] = useState<"3d" | "front" | "back">(
+    "3d"
   );
-  const modelUrl = mode === "box" ? assets.cartonModel : assets.bottleModel;
+
   const product = PRODUCT_MAP[productKey];
   const skinMeta = SKIN_META[skin];
+  const isNight = timeMode === "night";
+  const stageBg = isNight
+    ? "#0D1524"
+    : timeMode === "anytime"
+      ? "#EDF5F0"
+      : "#F2EDE4";
 
   useEffect(() => {
-    setModelMissing(false);
-  }, [modelUrl]);
+    onClipsDetected?.({ hasOpen: true, hasClose: true });
+  }, [onClipsDetected]);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -368,7 +230,7 @@ export function Product3DViewer({
           observer.disconnect();
         }
       },
-      { rootMargin: "150px" }
+      { rootMargin: "160px" }
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -377,76 +239,165 @@ export function Product3DViewer({
   useEffect(() => {
     try {
       const canvas = document.createElement("canvas");
-      const gl =
-        canvas.getContext("webgl2") || canvas.getContext("webgl");
+      const gl = canvas.getContext("webgl2") || canvas.getContext("webgl");
       if (!gl) setWebglError(true);
     } catch {
       setWebglError(true);
     }
   }, []);
 
+  const isOpen = animationAction === "Open";
+
   return (
     <div
       ref={containerRef}
-      className={`relative overflow-hidden rounded-2xl border border-navy/12 bg-ivory ${className}`}
-      style={{ touchAction: "pan-y" }}
-      aria-label={`Interactive 3D view of ${product.number} ${product.name}, ${skinMeta.label} skin`}
+      className={`relative overflow-hidden rounded-3xl border border-line ${className}`}
+      style={{
+        touchAction: "pan-y",
+        backgroundColor: stageBg,
+      }}
+      aria-label={`Interactive 3D glass bottle showcase of ${product.number} ${product.name}, ${skinMeta.label} skin`}
     >
-      {webglError ? (
-        <div className="grid grid-cols-1 gap-3 p-4 sm:grid-cols-2">
-          <ProductPoster productKey={productKey} skin={skin} />
-          <ProductPoster productKey={productKey} skin={skin} />
+      {showViewToggle && (
+        <div
+          className="absolute right-3 top-3 z-20 inline-flex rounded-full border border-line bg-elevated/95 p-1 shadow-xs backdrop-blur-xs"
+          role="group"
+          aria-label="Toggle 3D model, front photo, or back photo"
+        >
+          {(
+            [
+              { id: "3d", label: "3D Model" },
+              { id: "front", label: "Front Photo" },
+              { id: "back", label: "Back Label" },
+            ] as const
+          ).map((viewOpt) => (
+            <button
+              key={viewOpt.id}
+              type="button"
+              onClick={() => setSurfaceView(viewOpt.id)}
+              className={`min-h-[32px] rounded-full px-3 text-[11px] font-bold transition-colors ${
+                surfaceView === viewOpt.id
+                  ? "bg-cta-bg text-cta-ink"
+                  : "text-muted hover:text-ink"
+              }`}
+            >
+              {viewOpt.label}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {surfaceView !== "3d" || webglError ? (
+        <div className="flex h-full w-full items-center justify-center p-4">
+          <ProductPoster
+            productKey={productKey}
+            skin={skin}
+            side={surfaceView === "back" ? "back" : "front"}
+            className="h-full w-full max-w-[340px]"
+            aspectClass="aspect-[4/5]"
+          />
         </div>
       ) : !inView ? (
-        <ProductPoster productKey={productKey} skin={skin} className="h-full w-full" />
+        <div className="flex h-full w-full items-center justify-center p-4">
+          <ProductPoster
+            productKey={productKey}
+            skin={skin}
+            side="front"
+            className="h-full w-full max-w-[340px]"
+            aspectClass="aspect-[4/5]"
+          />
+        </div>
       ) : (
         <div className="relative h-full w-full">
           <Canvas
             shadows
             dpr={[1, 2]}
-            camera={{ position: [0, 0.25, 3.6], fov: 38 }}
+            camera={{ position: [1.35, 0.55, 2.85], fov: 36 }}
             gl={{ antialias: true, powerPreference: "high-performance" }}
           >
-            <color attach="background" args={["#F7F1E7"]} />
-            <ambientLight intensity={0.85} />
+            <color attach="background" args={[stageBg]} />
+            <ambientLight intensity={isNight ? 0.55 : 0.85} />
             <directionalLight
               position={[3.5, 5, 4]}
-              intensity={1.15}
+              intensity={isNight ? 1.35 : 1.45}
+              color="#FFF9F0"
               castShadow
               shadow-mapSize-width={1024}
               shadow-mapSize-height={1024}
             />
-            <directionalLight position={[-3, 2, -2]} intensity={0.4} />
+            <directionalLight
+              position={[-3.5, 2.5, 2.5]}
+              intensity={0.65}
+              color="#EBF3FF"
+            />
+            <directionalLight
+              position={[0.5, 3, -4]}
+              intensity={isNight ? 1.7 : 1.1}
+              color={isNight ? "#6A93FF" : "#FFFFFF"}
+            />
+
+            <Environment resolution={256}>
+              <Lightformer
+                form="rect"
+                intensity={1.8}
+                position={[0, 5, 0]}
+                scale={[8, 4, 1]}
+                rotation={[Math.PI / 2, 0, 0]}
+              />
+              <Lightformer
+                form="rect"
+                intensity={1.4}
+                position={[4, 2, 3]}
+                scale={[3, 6, 1]}
+                target={[0, 0, 0]}
+              />
+              <Lightformer
+                form="rect"
+                intensity={1.1}
+                position={[-4, 2, 2]}
+                scale={[3, 6, 1]}
+                color="#EBF3FF"
+                target={[0, 0, 0]}
+              />
+              <Lightformer
+                form="rect"
+                intensity={isNight ? 2.1 : 1.4}
+                position={[0, 2, -5]}
+                scale={[6, 3, 1]}
+                color={isNight ? "#4C7DFF" : "#FFFFFF"}
+                target={[0, 0, 0]}
+              />
+            </Environment>
 
             <Suspense fallback={null}>
-              {!modelMissing ? (
-                <LoadedGLBModel
-                  url={modelUrl}
-                  autoRotate={autoRotate}
-                  reducedMotion={reducedMotion}
-                  exploded={exploded}
-                  animationAction={animationAction}
-                  onClipsDetected={onClipsDetected}
-                  onMissing={() => setModelMissing(true)}
-                />
-              ) : (
-                <ProceduralProductFallback
+              {mode === "box" ? (
+                <SlideBoxCAD
                   productKey={productKey}
                   skin={skin}
-                  mode={mode}
                   exploded={exploded}
-                  animationAction={animationAction}
+                  isOpen={isOpen}
+                  autoRotate={autoRotate}
+                  reducedMotion={reducedMotion}
+                />
+              ) : (
+                <Catalog3DBottle
+                  productKey={productKey}
+                  skin={skin}
+                  exploded={exploded}
+                  highlightRings={highlightRings}
+                  isOpen={isOpen}
                   autoRotate={autoRotate}
                   reducedMotion={reducedMotion}
                 />
               )}
+
               <ContactShadows
-                position={[0, -1.02, 0]}
-                opacity={0.28}
+                position={[0, -0.78, 0]}
+                opacity={isNight ? 0.5 : 0.28}
                 scale={5}
                 blur={2.2}
-                far={2.5}
-                color="#14243B"
+                far={2.6}
+                color="#090F1A"
               />
             </Suspense>
 
@@ -456,9 +407,29 @@ export function Product3DViewer({
             />
           </Canvas>
 
-          {modelMissing && (
-            <div className="pointer-events-none absolute bottom-3 left-3 rounded-full border border-navy/15 bg-ivory px-3 py-1 text-[11px] font-semibold text-navy/75">
-              Concept 3D preview · add {modelUrl}
+          {/* Subtle HUD badge */}
+          <div className="pointer-events-none absolute bottom-3 left-3 flex flex-wrap items-center gap-2">
+            <span className="rounded-full border border-line bg-elevated/90 px-3 py-1 text-[11px] font-semibold text-ink backdrop-blur-xs">
+              {mode === "box"
+                ? `Routine Slide Box · ${skinMeta.label}`
+                : `Photo-Matched 3D Bottle · ${product.number} ${product.name}`}
+            </span>
+          </div>
+
+          {exploded && (
+            <div className="pointer-events-none absolute left-3 top-3 flex max-w-[75%] flex-wrap gap-1.5">
+              {[
+                skinMeta.tactileFinish,
+                product.capType,
+                product.dimensionsMm,
+              ].map((tag) => (
+                <span
+                  key={tag}
+                  className="tabular-mono rounded-full border border-mode/40 bg-elevated/95 px-2.5 py-0.5 text-[10px] font-bold text-ink shadow-xs"
+                >
+                  {tag}
+                </span>
+              ))}
             </div>
           )}
         </div>

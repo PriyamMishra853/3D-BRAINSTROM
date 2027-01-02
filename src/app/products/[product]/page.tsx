@@ -22,7 +22,11 @@ export async function generateMetadata({
     title: `${product.number} ${product.name}`,
     description: `${product.benefit} (${product.size}) — ${product.time}.`,
     openGraph: {
-      images: [`/renders/${product.key}-normal.webp`],
+      images: [
+        product.key === "lipbalm"
+          ? "/renders/lipbalm-front.webp"
+          : `/renders/${product.key}-normal-front.webp`,
+      ],
     },
   };
 }
